@@ -90,8 +90,9 @@ def chat(model, messages, functions):
 
     # Only provide tools when the agent is allowed to use them.
     if use_tools:
-        request["tools"] = TOOLS
-        request["tool_choice"] = "auto"
+       request["tools"] = TOOLS
+       request["tool_choice"] = "auto"
+       request["parallel_tool_calls"] = False
 
     reply = Groq().chat.completions.create(
         **request
