@@ -11,7 +11,7 @@ export default function Shell() {
         <div className="mx-auto flex max-w-6xl items-center justify-between px-5">
           <p className="font-semibold tracking-tight">AI Job Analyzer</p>
           <nav className="flex gap-6">
-            {(["Analyze", "History"] as const).map((name) => (
+            {(["Analyze", "History"] as const).filter((n) => n === "Analyze" || import.meta.env.VITE_HISTORY !== "off").map((name) => (
               <button
                 key={name}
                 onClick={() => setTab(name)}

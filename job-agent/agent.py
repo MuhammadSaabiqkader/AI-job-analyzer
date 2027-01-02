@@ -2,7 +2,7 @@ import json
 import logging
 import re
 
-import ollama
+import llm
 
 from main import MODEL, compare_resume_with_job, has_skill
 
@@ -69,14 +69,9 @@ def run_agent(resume: str, job_description: str) -> dict:
     done = set()  # calls already made
 
     for step in range(4):
-        message = ollama.chat(
-            model=MODEL,
-            messages=messages,
-            # No tools on the last round, so the model has to answer
-            tools=list(tools.values()) if step < 3 else None,
-            think=False,
-            options={"num_ctx": 16384},
-        ).message
+        message = llm.chat(
+            MODEL, messages, list(tools.values()) if step < 3 else None
+        )
         messages.append(message)
 
         if not message.tool_calls:

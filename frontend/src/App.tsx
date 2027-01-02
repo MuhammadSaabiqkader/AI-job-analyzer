@@ -39,6 +39,7 @@ export default function App() {
       <h1 className="text-3xl font-semibold tracking-tight">Check your fit for a role</h1>
       <p className="mt-2 text-gray-500">
         See which of the job's skills your resume already shows.
+        {import.meta.env.VITE_HISTORY === "off" && " Your text is sent to Groq, an AI service."}
       </p>
 
       <div className="mt-8 grid items-start gap-6 lg:grid-cols-2">
