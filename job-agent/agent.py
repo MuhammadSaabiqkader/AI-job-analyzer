@@ -68,10 +68,11 @@ def run_agent(resume: str, job_description: str) -> dict:
     answer = ""
     done = set()  # calls already made
 
-    for step in range(4):
+    for step in range(5):
         message = llm.chat(
-            MODEL, messages, list(tools.values()) if step < 3 else None
-        )
+    MODEL, messages, list(tools.values())
+)
+        
         messages.append(message)
 
         if not message.tool_calls:
